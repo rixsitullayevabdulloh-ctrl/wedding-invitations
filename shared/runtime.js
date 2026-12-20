@@ -34,6 +34,15 @@
         minutes: $('[data-unit="minutes"]', box),
         seconds: $('[data-unit="seconds"]', box),
       };
+      // Changing digits get a short "flip" class for styles that animate it.
+      const set = (el, val) => {
+        if (!el || el.textContent === val) return;
+        el.textContent = val;
+        const card = el.parentElement;
+        card.classList.remove('is-flip');
+        void card.offsetWidth;
+        card.classList.add('is-flip');
+      };
       const tick = () => {
         let diff = Math.max(0, target - Date.now());
         if (diff === 0) {
@@ -44,10 +53,10 @@
         const h = Math.floor(diff / 36e5); diff -= h * 36e5;
         const m = Math.floor(diff / 6e4); diff -= m * 6e4;
         const s = Math.floor(diff / 1e3);
-        units.days.textContent = d;
-        units.hours.textContent = String(h).padStart(2, '0');
-        units.minutes.textContent = String(m).padStart(2, '0');
-        units.seconds.textContent = String(s).padStart(2, '0');
+        set(units.days, String(d));
+        set(units.hours, String(h).padStart(2, '0'));
+        set(units.minutes, String(m).padStart(2, '0'));
+        set(units.seconds, String(s).padStart(2, '0'));
         setTimeout(tick, 1000 - (Date.now() % 1000));
       };
       tick();
@@ -178,11 +187,13 @@
       if (env.classList.contains('is-open')) return;
       env.classList.add('is-open');
       setMusic(true);
+      const hide = Number(env.dataset.hide) || 1500;
       setTimeout(() => {
         env.classList.add('is-gone');
         document.documentElement.classList.remove('is-locked');
-      }, 1500);
-      setTimeout(() => env.remove(), 2600);
+        document.documentElement.classList.add('is-opened');
+      }, hide);
+      setTimeout(() => env.remove(), hide + 1200);
     };
     env.addEventListener('click', open);
     env.addEventListener('keydown', (e) => {

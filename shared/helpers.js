@@ -30,7 +30,7 @@ function formatDate(iso, kind = 'long') {
 }
 
 // Month grid, Monday first. The wedding day gets a heart.
-function calendar(iso) {
+function calendar(iso, { marker = 'heart' } = {}) {
   const { y, m, d } = parseDate(iso);
   const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
   const offset = (first + 6) % 7;
@@ -38,7 +38,9 @@ function calendar(iso) {
   const cells = [];
   for (let i = 0; i < offset; i++) cells.push('<span class="cal-empty"></span>');
   for (let day = 1; day <= days; day++) {
-    if (day === d) {
+    if (day === d && marker === 'circle') {
+      cells.push(`<span class="cal-day cal-day--wedding"><svg class="ink-circle" viewBox="0 0 60 50" aria-hidden="true"><path pathLength="1" d="M33 6C18 4 5 12 5 26s13 20 27 19 24-9 23-21C54 12 43 5 28 7 22 8 17 11 14 14"/></svg><b>${day}</b></span>`);
+    } else if (day === d) {
       cells.push(`<span class="cal-day cal-day--wedding"><svg viewBox="0 0 32 30" aria-hidden="true"><path d="M16 28C7 21 2 16 2 9.5 2 5.4 5.2 2 9.2 2c2.8 0 5.1 1.6 6.8 4 1.7-2.4 4-4 6.8-4C26.8 2 30 5.4 30 9.5 30 16 25 21 16 28z"/></svg><b>${day}</b></span>`);
     } else {
       cells.push(`<span class="cal-day">${day}</span>`);
@@ -46,7 +48,7 @@ function calendar(iso) {
   }
   return `
     <div class="cal" role="img" aria-label="${esc(formatDate(iso))}">
-      <div class="cal-head">${MONTHS_NOM[m - 1]} ${y}</div>
+      <div class="cal-head">${MONTHS_NOM[m - 1]} <span>${y}</span></div>
       <div class="cal-grid">
         ${WEEK_SHORT.map((w) => `<span class="cal-wd">${w}</span>`).join('')}
         ${cells.join('')}
