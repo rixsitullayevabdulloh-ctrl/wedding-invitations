@@ -1,0 +1,13 @@
+{
+  "name": "wedding-invitations",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Сайты-приглашения на свадьбу: стили-шаблоны + данные пары в одном файле",
+  "scripts": {
+    "build": "node build.js",
+    "build:single": "node build.js --single",
+    "dev": "node build.js && npx --yes serve dist",
+    "og": "node scripts/og.js"
+  },
+  "engines": { "node": ">=18" }
+}
