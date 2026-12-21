@@ -14,6 +14,8 @@
   --serif: 'Cormorant Garamond', Georgia, serif;
   --ease-out: cubic-bezier(.22, 1, .36, 1);
   --W: min(100vw, 480px);
+  /* hero unit: as wide as the phone, but never taller than the screen allows */
+  --U: min(100vw, 480px, 46svh);
 }
 
 * { box-sizing: border-box; }
@@ -26,7 +28,10 @@ p { margin: 0; }
 .script { font-family: var(--script); font-weight: 400; line-height: 1.05; }
 .pc { width: 100%; height: auto; user-select: none; -webkit-user-drag: none; pointer-events: none; }
 
-.velvet { position: relative; max-width: 480px; margin: 0 auto; overflow: hidden; background: var(--velvet) center top / 100% auto repeat-y; }
+/* the backdrop fills the whole window (phone and computer alike) and stays put */
+.bg-layer { position: fixed; inset: 0; z-index: -1; background: var(--velvet) center / cover no-repeat; }
+.bg-layer::after { content: ''; position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 40%, transparent 40%, rgba(10, 2, 5, .55)); }
+.velvet { position: relative; max-width: 480px; margin: 0 auto; overflow: hidden; }
 
 .scene { position: relative; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 64px 0; scroll-snap-align: start; }
 .fl { position: absolute; z-index: 0; filter: drop-shadow(0 14px 20px rgba(0, 0, 0, .75)); }
@@ -44,7 +49,7 @@ p { margin: 0; }
 
 /* ---------- opening: a velvet envelope over the whole screen ---------- */
 .intro { position: fixed; inset: 0; z-index: 50; overflow: hidden; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: opacity .8s ease, visibility 0s linear .8s; }
-.intro-under { position: absolute; inset: 0; background: radial-gradient(60% 45% at 50% 50%, rgba(216, 176, 122, .22), transparent 70%), var(--velvet); }
+.intro-under { position: absolute; inset: 0; background: radial-gradient(60% 45% at 50% 50%, rgba(216, 176, 122, .22), transparent 70%), rgba(10, 2, 5, .6); }
 .flap { position: absolute; inset: 0; pointer-events: none; transition: transform 1s cubic-bezier(.65, 0, .25, 1); }
 .flap-in { position: absolute; inset: 0; background: var(--emboss) center / 240px, linear-gradient(160deg, #7a1024, #4c0715); }
 .flap--t { z-index: 1; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .55)); }
@@ -71,7 +76,7 @@ p { margin: 0; }
 
 /* ---------- 1. hero: chandelier tags hang over the main card ---------- */
 .hero { justify-content: flex-start; padding-top: 33svh; overflow: hidden; }
-.arch { position: relative; z-index: 1; width: calc(var(--W) * .76); --r: -1.5deg; container-type: inline-size; filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .75)); }
+.arch { position: relative; z-index: 1; width: calc(var(--U) * .76); --r: -1.5deg; container-type: inline-size; filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .75)); }
 .arch-text { position: absolute; left: 13%; right: 13%; top: 29%; height: 35%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .arch .lead { font-size: 4.6cqi; font-style: italic; color: var(--gold); }
 .names { margin: 1.5cqi 0; font-weight: 400; }
@@ -82,8 +87,8 @@ p { margin: 0; }
 .hang { position: absolute; top: 0; z-index: 2; --r: 0deg; }
 .hang::before { content: ''; position: absolute; top: 0; left: var(--hook); width: 2px; height: var(--chain); margin-left: -1px; background: repeating-linear-gradient(180deg, var(--rosegold) 0 5px, transparent 5px 7px); opacity: .85; }
 .hang .swing { position: relative; margin-top: var(--chain); transform-origin: var(--hook) 0; animation: swing 7s ease-in-out infinite alternate; container-type: inline-size; filter: drop-shadow(0 12px 16px rgba(0, 0, 0, .7)); }
-.hang--l { left: 1%; width: calc(var(--W) * .47); --hook: 29%; }
-.hang--r { right: 1%; width: calc(var(--W) * .4); --hook: 33%; }
+.hang--l { left: max(1%, calc(50% - var(--U) * .5)); width: calc(var(--U) * .47); --hook: 29%; }
+.hang--r { right: max(1%, calc(50% - var(--U) * .5)); width: calc(var(--U) * .4); --hook: 33%; }
 .hang--r .swing { animation-duration: 8s; animation-delay: -3s; }
 .hang .swing span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; color: var(--wine); }
 .hang--l .swing span { left: 66%; top: 46%; font-size: 9.5cqi; }
@@ -91,8 +96,8 @@ p { margin: 0; }
 @keyframes swing { from { transform: rotate(-2.2deg); } to { transform: rotate(2.2deg); } }
 .hero .hang.lay { transform: translateY(-35%); transition-duration: .6s, 1.4s; }
 html.is-opened .hero .hang.lay, .hero.is-visible .hang.lay { transform: none; }
-.hero-fl1 { left: -9%; bottom: 3svh; width: 42%; --r: 0deg; }
-.hero-fl2 { right: -11%; top: 48svh; width: 34%; --r: 0deg; }
+.hero-fl1 { left: max(-9%, calc(50% - var(--U) * .62)); bottom: 3svh; width: calc(var(--U) * .42); --r: 0deg; }
+.hero-fl2 { right: max(-11%, calc(50% - var(--U) * .62)); top: 48svh; width: calc(var(--U) * .34); --r: 0deg; }
 .hero .arch { --i: 0; } .hero .hero-fl1 { --i: 2; } .hero .hero-fl2 { --i: 3; } .hero .hang--l { --i: 4; } .hero .hang--r { --i: 5; }
 
 /* ---------- ribbons and paper cards ---------- */

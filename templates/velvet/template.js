@@ -34,7 +34,7 @@ function render(d, ctx) {
   const seal = A.seal ? `<img class="gold-seal" src="${esc(A.seal)}" alt="">` : art.goldSeal();
 
   const textures = [
-    A.background && `.velvet{background-image:linear-gradient(rgba(8,2,4,.2),rgba(8,2,4,.5)),url('${esc(A.background)}')}`,
+    A.background && `.bg-layer{background-image:url('${esc(A.background)}')}`,
     A.envelope && `.flap-in{background:url('${esc(A.envelope)}') center/cover}`,
   ].filter(Boolean).join('');
 
@@ -201,6 +201,7 @@ ${K.arch ? `<link rel="preload" as="image" href="${esc(K.arch)}">` : ''}
 <script src="${ctx.asset('runtime.js')}" defer></script>
 </head>
 <body>
+<div class="bg-layer" aria-hidden="true"></div>
 ${envelope}
 <main class="velvet">
 ${hero}
