@@ -192,7 +192,8 @@ function render(d, ctx) {
   </section>`;
 
   /* 9. RSVP */
-  const r = d.rsvp;
+  const rsvpOn = !!(d.rsvp && d.rsvp.enabled !== false);
+  const r = d.rsvp || {};
   const rsvp = `
   <section class="block rsvp" id="rsvp">
     <p class="script sec-title reveal">${esc(r.title || 'Анкета гостя')}</p>
@@ -274,7 +275,7 @@ function render(d, ctx) {
     ${P.dahlia({ size: 110, cls: 'fl fl--f2 spin-slow', hue: 'pink' })}
     ${P.roses('photo-roses photo-roses--final')}
     <p class="script final-title reveal">${esc(d.final.title)}</p>
-    <a class="btn btn--gold reveal" href="#rsvp">Заполнить анкету</a>
+    ${rsvpOn ? '<a class="btn btn--gold reveal" href="#rsvp">Заполнить анкету</a>' : ''}
     <p class="names reveal"><span class="script">${groom}</span><span class="amp script">&amp;</span><span class="script">${bride}</span></p>
     <p class="caps date reveal">${dateDots}</p>
   </section>`;
@@ -322,7 +323,7 @@ ${venue}
 ${program}
 ${dress}
 ${wishes}
-${rsvp}
+${rsvpOn ? rsvp : ''}
 ${contacts}
 ${gallery}
 ${final}

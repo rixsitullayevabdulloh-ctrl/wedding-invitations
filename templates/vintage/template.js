@@ -171,7 +171,8 @@ function render(d, ctx) {
   </section>`;
 
   /* 9. RSVP */
-  const r = d.rsvp;
+  const rsvpOn = !!(d.rsvp && d.rsvp.enabled !== false);
+  const r = d.rsvp || {};
   const rsvp = `
   <section class="block wine rsvp" id="rsvp" ${torn(5)}>
     ${art.lemonBranch({ cls: 'rsvp-lemons sway' })}
@@ -257,7 +258,7 @@ function render(d, ctx) {
     ${art.lemonBranch({ flip: true, cls: 'final-lemons final-lemons--r sway sway--slow' })}
     <p class="script a-presto reveal">${esc(it.final || 'A presto!')}</p>
     <h2 class="caps reveal">${esc(d.final.title)}</h2>
-    <a class="btn btn--light reveal" href="#rsvp">Заполнить анкету</a>
+    ${rsvpOn ? '<a class="btn btn--light reveal" href="#rsvp">Заполнить анкету</a>' : ''}
     <p class="names reveal"><span class="script">${groom}</span><span class="amp">&amp;</span><span class="script">${bride}</span></p>
     <p class="roman reveal">${dateRoman}</p>
     <div class="tiles tiles--bottom"></div>
@@ -304,7 +305,7 @@ ${venue}
 ${program}
 ${dress}
 ${wishes}
-${rsvp}
+${rsvpOn ? rsvp : ''}
 ${contacts}
 ${gallery}
 ${final}

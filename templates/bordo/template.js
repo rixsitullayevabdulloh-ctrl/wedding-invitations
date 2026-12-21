@@ -108,7 +108,8 @@ function render(d, ctx) {
     </div>`).join('')}`);
 
   /* 9. RSVP */
-  const r = d.rsvp;
+  const rsvpOn = !!(d.rsvp && d.rsvp.enabled !== false);
+  const r = d.rsvp || {};
   const rsvp = section('dark rsvp', `
     <h2 class="script gold reveal">${esc(r.title || 'Анкета гостя')}</h2>
     <p class="caps-text reveal">${esc(r.text)}${r.deadline ? `<br>до ${esc(h.formatDate(r.deadline))}` : ''}</p>
@@ -183,7 +184,7 @@ function render(d, ctx) {
   /* 14. Final */
   const final = section('dark final', `
     <h2 class="script gold reveal">${esc(d.final.title)}</h2>
-    <a class="btn btn--gold reveal" href="#rsvp">Заполнить анкету</a>
+    ${rsvpOn ? '<a class="btn btn--gold reveal" href="#rsvp">Заполнить анкету</a>' : ''}
     <p class="script names reveal">${names}</p>
     <p class="caps date-dots reveal">${dateDots}</p>`);
 
@@ -226,7 +227,7 @@ ${venue}
 ${program}
 ${dress}
 ${wishes}
-${rsvp}
+${rsvpOn ? rsvp : ''}
 ${contacts}
 ${gallery}
 ${final}
