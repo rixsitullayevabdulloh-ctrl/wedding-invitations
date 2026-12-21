@@ -239,13 +239,13 @@ function renderOg(d, css) {
 body{width:1200px;height:630px;margin:0;overflow:hidden;background:#080304}
 .og{position:relative;width:1200px;height:630px;background:#080304 ${A.background ? `url('${esc(A.background)}') center/cover` : ''}}
 .og .arch{position:absolute;left:450px;top:28px;width:300px;container-type:inline-size;transform:rotate(-2deg)}
-.og .ogfl{position:absolute;filter:drop-shadow(0 14px 20px rgba(0,0,0,.7))}
+.og .ogfl{position:absolute;filter:drop-shadow(0 14px 20px rgba(0,0,0,.7))}.og .ogfl span{position:absolute;transform:translate(-50%,-50%);color:#6b1426;white-space:nowrap}
 .og .t1{left:170px;top:130px;width:240px}.og .t2{right:150px;top:60px;width:230px}
 .og .ogd1{left:90px;bottom:-60px;width:220px}.og .ogd2{right:80px;bottom:-40px;width:200px}
 </style></head><body><div class="og">
   ${(A.flower || [])[0] ? `<img class="ogfl ogd1" src="${esc(A.flower[0])}">` : ''}
   ${(A.flowerPink || [])[0] ? `<img class="ogfl ogd2" src="${esc(A.flowerPink[0])}">` : ''}
-  ${K.tag ? `<img class="ogfl t1" src="${esc(K.tag[0])}"><img class="ogfl t2" src="${esc(K.tag[1] || K.tag[0])}">` : ''}
+  ${K.tag ? `<div class="ogfl t1"><img class="pc" src="${esc(K.tag[0])}"><span class="script" style="left:66%;top:46%;font-size:23px">${esc(d.couple.groom)}</span></div><div class="ogfl t2"><img class="pc" src="${esc(K.tag[1] || K.tag[0])}"><span class="script" style="left:74%;top:47%;font-size:28px">${esc(d.couple.bride)}</span></div>` : ''}
   <div class="arch"><img class="pc arch-img" src="${esc(K.arch || '')}">
     <div class="arch-text"><p class="lead">приглашаем вас на нашу свадьбу</p>
     <h1 class="names"><span class="script">${esc(d.couple.groom)}</span><span class="amp script">&amp;</span><span class="script">${esc(d.couple.bride)}</span></h1>
