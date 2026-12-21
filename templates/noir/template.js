@@ -33,12 +33,11 @@ function withAssets(d) {
     // Textures: rules written into the page itself, so file paths resolve
     // next to index.html (a url() inside an external stylesheet would not).
     css: [
-      ['background', (u) => `.page{background:linear-gradient(rgba(10,2,5,.25),rgba(10,2,5,.45)),url('${u}') center top/100% auto repeat-y}`],
+      ['background', (u) => `.page{background:linear-gradient(rgba(10,2,5,.25),rgba(10,2,5,.45)),url('${u}') center top/100% auto repeat-y}.lining{background:radial-gradient(60% 42% at 50% 48%,rgba(214,170,100,.3),transparent 70%),url('${u}') center/cover}`],
       ['lights', (u) => `.bokeh{background:url('${u}') center/auto 70% repeat-x;mix-blend-mode:screen;opacity:.16;animation:drift 40s linear infinite alternate}.bokeh i{display:none}`],
       ['velvet', (u) => `.arch,.stage-card,.strip span{background:linear-gradient(rgba(70,0,18,.35),rgba(30,0,8,.55)),url('${u}') center/cover}`],
       ['envelope', (u) => `.oe-back,.oe-back::before,.oe-front{background:url('${u}') center/cover}.flap-in,.flap--t .flap-in,.flap--l .flap-in,.flap--r .flap-in{background:url('${u}') center/cover}.flap-in::after{opacity:.12}`],
-      ['lining', (u) => `.lining{background:url('${u}') center/cover}`],
-      ['paper', (u) => `.cal-card,.pink-card,.mono-card,.form-card,.tag-oval{background:linear-gradient(rgba(255,240,244,.35),rgba(255,240,244,.15)),url('${u}') center/cover}`],
+      ['paper', (u) => `.cal-card,.pink-card,.mono-card,.form-card,.tag-oval,.intro-card{background:linear-gradient(rgba(255,240,244,.35),rgba(255,240,244,.15)),url('${u}') center/cover}`],
     ].filter(([k]) => A[k]).map(([k, rule]) => rule(esc(A[k]))).join(''),
   };
 }
@@ -69,9 +68,14 @@ function render(d, ctx) {
 
   /* 2. Intro: the whole screen is the back of a velvet envelope */
   const envelope = d.envelope?.enabled === false ? '' : `
-  <div id="envelope" class="intro" role="button" tabindex="0" aria-label="Открыть приглашение" data-hide="2500">
+  <div id="envelope" class="intro" role="button" tabindex="0" aria-label="Открыть приглашение" data-hide="3800">
     <div class="lining"></div>
-    <div class="glow"></div>
+    <div class="intro-card">
+      <p class="caps">${esc(d.cover?.kicker || 'Приглашение на свадьбу')}</p>
+      <p class="script ic-names">${groom}<span>&amp;</span>${bride}</p>
+      <p class="caps">${dateDots}</p>
+      <div class="ic-seal">${P.seal()}</div>
+    </div>
     <div class="flap flap--t"><div class="flap-in"></div></div>
     <div class="flap flap--b"><div class="flap-in"></div></div>
     <div class="flap flap--l"><div class="flap-in"></div></div>
