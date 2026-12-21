@@ -186,6 +186,8 @@
     const open = () => {
       if (env.classList.contains('is-open')) return;
       env.classList.add('is-open');
+      const hint = env.querySelector('[data-opening]');
+      if (hint) hint.textContent = hint.dataset.opening;
       setMusic(true);
       const hide = Number(env.dataset.hide) || 1500;
       setTimeout(() => {
