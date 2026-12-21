@@ -74,3 +74,26 @@ node build.js --single   # один HTML-файл на приглашение в
 3. Каждый PR получает свою ссылку-превью, ветка `main` — основной сайт.
 4. Чтобы превью открывались без входа в Vercel: Project → Settings → Deployment Protection → выключить Vercel Authentication.
 5. Свой домен: Project → Settings → Domains. Тогда задайте переменную `SITE_URL=https://ваш-домен` для правильных превью ссылок.
+
+## Свои картинки вместо нарисованных (стиль `noir`)
+
+Положите файлы в папку приглашения и перечислите их в `data.json`:
+
+```json
+"assets": {
+  "background": "bg.jpg",        // фон страницы (чёрный бархат, огоньки)
+  "envelope":   "envelope.jpg",  // клапаны конверта на заставке
+  "lining":     "lining.jpg",    // подкладка конверта
+  "seal":       "seal.png",      // сургучная печать (PNG без фона)
+  "velvet":     "velvet.jpg",    // бархат для арки, программы и лент
+  "paper":      "paper.jpg",     // бумага для календаря и карточек
+  "flower":     ["dahlia-1.png", "dahlia-2.png"],
+  "chandelier": "chandelier.png",
+  "bow":        "bow.png",
+  "garland":    "garland.png",   // цветочная полоса внизу карточек
+  "corner":     "corner.png",    // цветы в углу карточек
+  "scene":      "scene.jpg"      // картина внутри конверта (место проведения)
+}
+```
+
+Любой пункт можно не указывать — тогда останется нарисованный вариант.

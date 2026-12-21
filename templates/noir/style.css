@@ -358,3 +358,13 @@ html.is-locked .reveal { opacity: 0 !important; }
 .vinyl.is-playing .vinyl-disc { animation-play-state: running; }
 @keyframes spin { to { transform: rotate(360deg); } }
 html.is-locked .vinyl { opacity: 0; }
+
+/* ---------- Photo assets (data.assets) override drawn surfaces ---------- */
+img.asset { height: auto; }
+img.fl { position: absolute; }
+img.chandelier { width: 110px; }
+.has-background .page { background: radial-gradient(120% 80% at 50% 30%, transparent 40%, rgba(0, 0, 0, .6)), var(--tx-bg) center top / 100% auto repeat-y; }
+.has-velvet .arch, .has-velvet .stage-card, .has-velvet .strip span { background: linear-gradient(rgba(60, 0, 15, .25), rgba(30, 0, 8, .45)), var(--tx-velvet) center / cover; }
+.has-envelope .flap-in, .has-envelope .flap--t .flap-in, .has-envelope .flap--l .flap-in, .has-envelope .flap--r .flap-in { background: var(--tx-envelope) center / cover; }
+.has-lining .lining { background: var(--tx-lining) center / cover; }
+.has-paper .cal-card, .has-paper .pink-card, .has-paper .mono-card, .has-paper .form-card, .has-paper .tag-oval { background: var(--tx-paper) center / cover; }

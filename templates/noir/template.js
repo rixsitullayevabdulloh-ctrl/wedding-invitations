@@ -7,7 +7,34 @@ const art = require('./art');
 
 const { esc } = h;
 
+// Picture slots: a file named in data.assets replaces the drawn version.
+// Put PNG (transparent) or JPG files in the invitation's folder.
+function withAssets(d) {
+  const A = d.assets || {};
+  const pic = (key, cls, size) => {
+    const list = Array.isArray(A[key]) ? A[key] : [A[key]];
+    const n = (pic.i = (pic.i || 0) + 1);
+    const src = list[n % list.length];
+    return `<img class="asset ${cls}" src="${esc(src)}" alt=""${size ? ` style="width:${size}px"` : ''} loading="lazy">`;
+  };
+  return {
+    A,
+    dahlia: (o) => (A.flower ? pic('flower', o.cls, o.size) : art.dahlia(o)),
+    chandelier: () => (A.chandelier ? pic('chandelier', 'chandelier') : art.chandelier()),
+    bow: (o) => (A.bow ? pic('bow', o.cls) : art.bow(o)),
+    scene: () => (A.scene ? `<img src="${esc(A.scene)}" alt="" loading="lazy">` : art.nightScene()),
+    seal: () => (A.seal ? pic('seal', 'gold-seal') : art.goldSeal()),
+    garland: (o) => (A.garland ? pic('garland', o.cls) : art.garland(o)),
+    spray: (o) => (A.corner ? pic('corner', o.cls) : art.cornerSpray(o)),
+    // Textures become CSS variables; the stylesheet falls back to drawn ones.
+    vars: [['paper', '--tx-paper'], ['velvet', '--tx-velvet'], ['envelope', '--tx-envelope'], ['lining', '--tx-lining'], ['background', '--tx-bg']]
+      .filter(([k]) => A[k]).map(([k, v]) => `${v}:url('${esc(A[k])}')`).join(';'),
+    classes: ['paper', 'velvet', 'envelope', 'lining', 'background'].filter((k) => A[k]).map((k) => `has-${k}`).join(' '),
+  };
+}
+
 function render(d, ctx) {
+  const P = withAssets(d);
   const groom = esc(d.couple.groom);
   const bride = esc(d.couple.bride);
   const namesPlain = `${d.couple.groom} & ${d.couple.bride}`;
@@ -25,9 +52,9 @@ function render(d, ctx) {
   const strip = (txt, n, r) => `<div class="strip reveal" style="--r:${r}deg"><span ${tornStyle(n, 5)}><i class="script">${esc(txt)}</i></span></div>`;
   const tag = (txt, side) => `
     <div class="ch-tag ch-tag--${side} reveal">
-      ${art.chandelier()}
+      ${P.chandelier()}
       <span class="tassel"><i></i></span>
-      <span class="tag-oval">${art.cornerSpray({ cls: 'tag-spray' })}<b class="script">${txt}</b></span>
+      <span class="tag-oval">${P.spray({ cls: 'tag-spray' })}<b class="script">${txt}</b></span>
     </div>`;
 
   /* 2. Intro: the whole screen is the back of a velvet envelope */
@@ -39,7 +66,7 @@ function render(d, ctx) {
     <div class="flap flap--b"><div class="flap-in"></div></div>
     <div class="flap flap--l"><div class="flap-in"></div></div>
     <div class="flap flap--r"><div class="flap-in"></div>
-      <div class="seal-wrap">${art.goldSeal()}</div>
+      <div class="seal-wrap">${P.seal()}</div>
     </div>
     <p class="intro-hint" data-opening="${esc(d.envelope?.opening || 'Подождите, приглашение открывается…')}">${esc(d.envelope?.hint || 'Нажмите, чтобы открыть приглашение')}</p>
   </div>`;
@@ -47,8 +74,8 @@ function render(d, ctx) {
   /* 1. Cover: arched theatre card */
   const cover = `
   <section class="block cover">
-    ${art.dahlia({ size: 170, cls: 'fl fl--c1 spin-slow' })}
-    ${art.dahlia({ size: 120, cls: 'fl fl--c2 spin-slow', hue: 'pink' })}
+    ${P.dahlia({ size: 170, cls: 'fl fl--c1 spin-slow' })}
+    ${P.dahlia({ size: 120, cls: 'fl fl--c2 spin-slow', hue: 'pink' })}
     <div class="arch reveal">
       ${art.drape({ cls: 'arch-drape' })}
       <div class="arch-in">
@@ -57,7 +84,7 @@ function render(d, ctx) {
         <p class="caps date">${dateDots}</p>
         <p class="mono-mark"><b>${m1}</b><b>${m2}</b></p>
       </div>
-      ${art.garland({ cls: 'arch-garland', s: 2 })}
+      ${P.garland({ cls: 'arch-garland', s: 2 })}
     </div>
     <div class="tags">
       ${tag(groom, 'l')}
@@ -78,12 +105,12 @@ function render(d, ctx) {
   /* 4. Calendar card */
   const calendar = `
   <section class="block calendar">
-    ${art.dahlia({ size: 130, cls: 'fl fl--cal spin-slow' })}
+    ${P.dahlia({ size: 130, cls: 'fl fl--cal spin-slow' })}
     <div class="cal-card reveal" ${tornStyle(4, 7)}>
       <p class="script cal-title">${esc(d.calendarTitle || 'Наш день')}</p>
       ${h.calendar(d.date)}
       <p class="cal-note">${esc(weekday)} · ${esc(d.time)}</p>
-      ${art.garland({ cls: 'cal-garland', s: 5 })}
+      ${P.garland({ cls: 'cal-garland', s: 5 })}
     </div>
   </section>`;
 
@@ -106,7 +133,7 @@ function render(d, ctx) {
     <p class="script sec-title reveal">${esc(d.venue.title || 'Место проведения')}</p>
     <div class="open-env reveal">
       <div class="oe-back"></div>
-      <div class="oe-liner">${d.venue.photo ? `<img src="${esc(d.venue.photo)}" alt="${esc(d.venue.name)}" loading="lazy">` : art.nightScene()}</div>
+      <div class="oe-liner">${d.venue.photo ? `<img src="${esc(d.venue.photo)}" alt="${esc(d.venue.name)}" loading="lazy">` : P.scene()}</div>
       <div class="oe-front"></div>
       <div class="oe-seal"><b class="script">${m1}${m2}</b></div>
     </div>
@@ -125,7 +152,7 @@ function render(d, ctx) {
         ${d.program.items.map((p) => `<li><span class="script t-time">${esc(p.time)}</span><span class="t-title">${esc(p.title)}</span></li>`).join('')}
       </ol>
       <p class="caps year">${y}</p>
-      ${art.bow({ cls: 'stage-bow' })}
+      ${P.bow({ cls: 'stage-bow' })}
     </div>
   </section>`;
 
@@ -144,10 +171,10 @@ function render(d, ctx) {
   /* 8. Wishes */
   const wishes = `
   <section class="block wishes">
-    ${art.dahlia({ size: 110, cls: 'fl fl--w spin-slow', hue: 'pink' })}
+    ${P.dahlia({ size: 110, cls: 'fl fl--w spin-slow', hue: 'pink' })}
     <div class="pink-card reveal">
-      ${art.cornerSpray({ cls: 'pc-spray pc-spray--tl' })}
-      ${art.cornerSpray({ cls: 'pc-spray pc-spray--br' })}
+      ${P.spray({ cls: 'pc-spray pc-spray--tl' })}
+      ${P.spray({ cls: 'pc-spray pc-spray--br' })}
       <p class="script sec-title">${esc(d.wishes.title || 'Пожелания')}</p>
       ${d.wishes.items.map((w, i) => `${i ? '<span class="sep">❦</span>' : ''}<p>${esc(w.text)}</p>`).join('')}
     </div>
@@ -208,8 +235,8 @@ function render(d, ctx) {
   const contacts = `
   <section class="block contacts">
     <div class="mono-card reveal" style="--r:2deg">
-      ${art.cornerSpray({ cls: 'mc-spray mc-spray--tl' })}
-      ${art.cornerSpray({ cls: 'mc-spray mc-spray--br' })}
+      ${P.spray({ cls: 'mc-spray mc-spray--tl' })}
+      ${P.spray({ cls: 'mc-spray mc-spray--br' })}
       <p class="big-mono script"><span>${m1}</span><span>${m2}</span></p>
       <p class="script mc-title">${esc(c.title || 'Контакты')}</p>
       <p>${esc(c.text)}</p>
@@ -232,8 +259,8 @@ function render(d, ctx) {
   const final = `
   <section class="block final">
     ${art.drape({ cls: 'final-drape' })}
-    ${art.dahlia({ size: 150, cls: 'fl fl--f1 spin-slow' })}
-    ${art.dahlia({ size: 110, cls: 'fl fl--f2 spin-slow', hue: 'pink' })}
+    ${P.dahlia({ size: 150, cls: 'fl fl--f1 spin-slow' })}
+    ${P.dahlia({ size: 110, cls: 'fl fl--f2 spin-slow', hue: 'pink' })}
     <p class="script final-title reveal">${esc(d.final.title)}</p>
     <a class="btn btn--gold reveal" href="#rsvp">Заполнить анкету</a>
     <p class="names reveal"><span class="script">${groom}</span><span class="amp script">&amp;</span><span class="script">${bride}</span></p>
@@ -247,7 +274,7 @@ function render(d, ctx) {
   </button>`;
 
   return `<!DOCTYPE html>
-<html lang="${esc(d.lang || 'ru')}">
+<html lang="${esc(d.lang || 'ru')}" class="${P.classes}" style="${P.vars}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
