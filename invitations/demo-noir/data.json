@@ -157,13 +157,29 @@
     "paper": "paper.webp",
     "seal": "seal.png",
     "flower": [
-      "dahlia-wine.webp"
+      "kit/dahliaA.webp"
     ],
     "flowerPink": [
-      "dahlia-blush.webp"
+      "kit/dahliaB.webp"
     ],
     "chandelier": "chandelier.webp",
-    "roses": "roses.webp"
+    "roses": "roses.webp",
+    "kit": {
+      "arch": "kit/arch.webp",
+      "tag": [
+        "kit/tagL.webp",
+        "kit/tagR.webp"
+      ],
+      "ribbon": [
+        "kit/ribbon1.webp",
+        "kit/ribbon2.webp"
+      ],
+      "calCard": "kit/calCard.webp",
+      "envelope": "kit/envelope.webp",
+      "bowCard": "kit/bowCard.webp",
+      "cardTop": "kit/cardTop.webp",
+      "monoCard": "kit/monoCard.webp"
+    }
   },
-  "credits": "Фото: Pexels (бесплатная лицензия) — 7717487, 237898, 4722583, 6843283, 18248976, 18361189, 21344900, 6616439, 11483439, 36824942"
+  "credits": "Фото: Pexels (бесплатная лицензия) — 7717487, 237898, 4722583, 6843283, 18248976, 18361189, 21344900, 6616439, 11483439, 36824942. Детали (карточки, георгины, люстры, конверт, бант, ленты) — авторская работа заказчика, надписи с них удалены"
 }
