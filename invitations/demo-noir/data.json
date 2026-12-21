@@ -146,5 +146,23 @@
   "intro": {
     "kicker": "Вы приглашены"
   },
-  "calendarTitle": "Наш день"
+  "calendarTitle": "Наш день",
+  "assets": {
+    "background": "bg.webp",
+    "lights": "lights.webp",
+    "velvet": "velvet.webp",
+    "envelope": "envelope.webp",
+    "lining": "lining.webp",
+    "paper": "paper.webp",
+    "seal": "seal.png",
+    "flower": [
+      "dahlia-wine.webp"
+    ],
+    "flowerPink": [
+      "dahlia-blush.webp"
+    ],
+    "chandelier": "chandelier.webp",
+    "roses": "roses.webp"
+  },
+  "credits": "Фото: Pexels (бесплатная лицензия) — 7717487, 237898, 4722583, 6843283, 18248976, 18361189, 21344900, 6616439, 11483439, 36824942"
 }

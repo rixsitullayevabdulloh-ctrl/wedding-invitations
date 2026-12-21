@@ -213,7 +213,8 @@ html.is-locked .reveal { opacity: 0 !important; }
 
 /* ---------- 4. Calendar ---------- */
 .calendar { padding-top: 30px; }
-.fl--cal { right: -24px; top: -6px; z-index: 2; }
+.fl--cal { right: -80px; top: -70px; z-index: 0; }
+.cal-card { z-index: 1; }
 .cal-card {
   position: relative;
   max-width: 330px;
@@ -359,12 +360,14 @@ html.is-locked .reveal { opacity: 0 !important; }
 @keyframes spin { to { transform: rotate(360deg); } }
 html.is-locked .vinyl { opacity: 0; }
 
-/* ---------- Photo assets (data.assets) override drawn surfaces ---------- */
+/* ---------- Photo assets (data.assets): texture rules are written into the page ---------- */
 img.asset { height: auto; }
-img.fl { position: absolute; }
-img.chandelier { width: 110px; }
-.has-background .page { background: radial-gradient(120% 80% at 50% 30%, transparent 40%, rgba(0, 0, 0, .6)), var(--tx-bg) center top / 100% auto repeat-y; }
-.has-velvet .arch, .has-velvet .stage-card, .has-velvet .strip span { background: linear-gradient(rgba(60, 0, 15, .25), rgba(30, 0, 8, .45)), var(--tx-velvet) center / cover; }
-.has-envelope .flap-in, .has-envelope .flap--t .flap-in, .has-envelope .flap--l .flap-in, .has-envelope .flap--r .flap-in { background: var(--tx-envelope) center / cover; }
-.has-lining .lining { background: var(--tx-lining) center / cover; }
-.has-paper .cal-card, .has-paper .pink-card, .has-paper .mono-card, .has-paper .form-card, .has-paper .tag-oval { background: var(--tx-paper) center / cover; }
+img.fl { position: absolute; filter: brightness(1.35) saturate(1.15) drop-shadow(0 10px 16px rgba(0, 0, 0, .7)); }
+img.fl { border-radius: 50%; }
+img.chandelier { width: 130px; mix-blend-mode: screen; filter: brightness(1.7) contrast(1.1); }
+@keyframes drift { to { background-position: 100% 50%; } }
+.gold-seal { object-fit: contain; }
+img.gold-seal { width: 100%; height: auto; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .6)); }
+.photo-roses { position: absolute; width: 190px; pointer-events: none; z-index: 2; }
+.photo-roses--venue { left: -50px; top: 120px; transform: rotate(-18deg); }
+.photo-roses--final { right: -50px; bottom: 30px; transform: rotate(14deg); }

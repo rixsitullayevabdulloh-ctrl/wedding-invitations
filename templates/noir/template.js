@@ -19,17 +19,27 @@ function withAssets(d) {
   };
   return {
     A,
-    dahlia: (o) => (A.flower ? pic('flower', o.cls, o.size) : art.dahlia(o)),
+    dahlia: (o) => {
+      const key = o.hue === 'pink' && A.flowerPink ? 'flowerPink' : 'flower';
+      return A[key] ? pic(key, o.cls, Math.round(o.size * 1.35)) : art.dahlia(o);
+    },
+    roses: (cls) => (A.roses ? pic('roses', cls) : ''),
     chandelier: () => (A.chandelier ? pic('chandelier', 'chandelier') : art.chandelier()),
     bow: (o) => (A.bow ? pic('bow', o.cls) : art.bow(o)),
-    scene: () => (A.scene ? `<img src="${esc(A.scene)}" alt="" loading="lazy">` : art.nightScene()),
+    scene: () => (A.scene || A.lining ? `<img src="${esc(A.scene || A.lining)}" alt="" loading="lazy">` : art.nightScene()),
     seal: () => (A.seal ? pic('seal', 'gold-seal') : art.goldSeal()),
     garland: (o) => (A.garland ? pic('garland', o.cls) : art.garland(o)),
     spray: (o) => (A.corner ? pic('corner', o.cls) : art.cornerSpray(o)),
-    // Textures become CSS variables; the stylesheet falls back to drawn ones.
-    vars: [['paper', '--tx-paper'], ['velvet', '--tx-velvet'], ['envelope', '--tx-envelope'], ['lining', '--tx-lining'], ['background', '--tx-bg']]
-      .filter(([k]) => A[k]).map(([k, v]) => `${v}:url('${esc(A[k])}')`).join(';'),
-    classes: ['paper', 'velvet', 'envelope', 'lining', 'background'].filter((k) => A[k]).map((k) => `has-${k}`).join(' '),
+    // Textures: rules written into the page itself, so file paths resolve
+    // next to index.html (a url() inside an external stylesheet would not).
+    css: [
+      ['background', (u) => `.page{background:linear-gradient(rgba(10,2,5,.25),rgba(10,2,5,.45)),url('${u}') center top/100% auto repeat-y}`],
+      ['lights', (u) => `.bokeh{background:url('${u}') center/auto 70% repeat-x;mix-blend-mode:screen;opacity:.16;animation:drift 40s linear infinite alternate}.bokeh i{display:none}`],
+      ['velvet', (u) => `.arch,.stage-card,.strip span{background:linear-gradient(rgba(70,0,18,.35),rgba(30,0,8,.55)),url('${u}') center/cover}`],
+      ['envelope', (u) => `.oe-back,.oe-back::before,.oe-front{background:url('${u}') center/cover}.flap-in,.flap--t .flap-in,.flap--l .flap-in,.flap--r .flap-in{background:url('${u}') center/cover}.flap-in::after{opacity:.12}`],
+      ['lining', (u) => `.lining{background:url('${u}') center/cover}`],
+      ['paper', (u) => `.cal-card,.pink-card,.mono-card,.form-card,.tag-oval{background:linear-gradient(rgba(255,240,244,.35),rgba(255,240,244,.15)),url('${u}') center/cover}`],
+    ].filter(([k]) => A[k]).map(([k, rule]) => rule(esc(A[k]))).join(''),
   };
 }
 
@@ -131,6 +141,7 @@ function render(d, ctx) {
   const venue = `
   <section class="block venue">
     <p class="script sec-title reveal">${esc(d.venue.title || 'Место проведения')}</p>
+    ${P.roses('photo-roses photo-roses--venue')}
     <div class="open-env reveal">
       <div class="oe-back"></div>
       <div class="oe-liner">${d.venue.photo ? `<img src="${esc(d.venue.photo)}" alt="${esc(d.venue.name)}" loading="lazy">` : P.scene()}</div>
@@ -261,6 +272,7 @@ function render(d, ctx) {
     ${art.drape({ cls: 'final-drape' })}
     ${P.dahlia({ size: 150, cls: 'fl fl--f1 spin-slow' })}
     ${P.dahlia({ size: 110, cls: 'fl fl--f2 spin-slow', hue: 'pink' })}
+    ${P.roses('photo-roses photo-roses--final')}
     <p class="script final-title reveal">${esc(d.final.title)}</p>
     <a class="btn btn--gold reveal" href="#rsvp">Заполнить анкету</a>
     <p class="names reveal"><span class="script">${groom}</span><span class="amp script">&amp;</span><span class="script">${bride}</span></p>
@@ -274,7 +286,7 @@ function render(d, ctx) {
   </button>`;
 
   return `<!DOCTYPE html>
-<html lang="${esc(d.lang || 'ru')}" class="${P.classes}" style="${P.vars}">
+<html lang="${esc(d.lang || 'ru')}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -295,6 +307,7 @@ ${ogImage ? `<meta property="og:image" content="${esc(ogImage)}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&display=swap">
 <link rel="stylesheet" href="${ctx.asset('style.css')}">
 <style>:root{--emboss:${art.embossTile()};--emboss-in:${art.embossTile({ base: '#f2cdd5', light: 'rgba(255,255,255,.7)', dark: 'rgba(140,40,70,.25)' })}}</style>
+${P.css ? `<style>${P.css}</style>` : ''}
 <script src="${ctx.asset('runtime.js')}" defer></script>
 </head>
 <body>
