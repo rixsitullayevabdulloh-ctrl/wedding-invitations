@@ -221,7 +221,11 @@ document.querySelectorAll('[data-letter]').forEach(function (box) {
   var btn = box.querySelector('.env-btn');
   btn.addEventListener('click', function () {
     var open = box.classList.toggle('is-open');
-    if (open) setTimeout(function () { box.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 150);
+    // once the letter is out, make sure its top is on screen
+    if (open) setTimeout(function () {
+      var top = box.querySelector('.letter').getBoundingClientRect().top;
+      if (top < 16) window.scrollBy({ top: top - 24, behavior: 'smooth' });
+    }, 950);
     btn.setAttribute('aria-expanded', open);
     btn.setAttribute('aria-label', open ? 'Спрятать адрес' : 'Показать адрес');
   });
