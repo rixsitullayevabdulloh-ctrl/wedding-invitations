@@ -183,19 +183,23 @@
     const env = $('#envelope');
     if (!env) return;
     document.documentElement.classList.add('is-locked');
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      env.classList.add('is-gone');
+      document.documentElement.classList.remove('is-locked');
+      document.documentElement.classList.add('is-opened');
+      setTimeout(() => env.remove(), 1200);
+    };
     const open = () => {
-      if (env.classList.contains('is-open')) return;
+      // a tap while it is already opening skips straight to the invitation
+      if (env.classList.contains('is-open')) return finish();
       env.classList.add('is-open');
       const hint = env.querySelector('[data-opening]');
       if (hint) hint.textContent = hint.dataset.opening;
       setMusic(true);
-      const hide = Number(env.dataset.hide) || 1500;
-      setTimeout(() => {
-        env.classList.add('is-gone');
-        document.documentElement.classList.remove('is-locked');
-        document.documentElement.classList.add('is-opened');
-      }, hide);
-      setTimeout(() => env.remove(), hide + 1200);
+      setTimeout(finish, Number(env.dataset.hide) || 1500);
     };
     env.addEventListener('click', open);
     env.addEventListener('keydown', (e) => {

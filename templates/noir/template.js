@@ -74,14 +74,8 @@ function render(d, ctx) {
 
   /* 2. Intro: the whole screen is the back of a velvet envelope */
   const envelope = d.envelope?.enabled === false ? '' : `
-  <div id="envelope" class="intro" role="button" tabindex="0" aria-label="Открыть приглашение" data-hide="3800">
+  <div id="envelope" class="intro" role="button" tabindex="0" aria-label="Открыть приглашение" data-hide="1900">
     <div class="lining"></div>
-    <div class="intro-card${K.arch ? ' intro-card--kit' : ''}">${K.arch ? kimg(K.arch, 'ic-bg') : ''}
-      <p class="caps">${esc(d.cover?.kicker || 'Приглашение на свадьбу')}</p>
-      <p class="script ic-names">${groom}<span>&amp;</span>${bride}</p>
-      <p class="caps">${dateDots}</p>
-      <div class="ic-seal">${P.seal()}</div>
-    </div>
     <div class="flap flap--t"><div class="flap-in"></div></div>
     <div class="flap flap--b"><div class="flap-in"></div></div>
     <div class="flap flap--l"><div class="flap-in"></div></div>
@@ -92,7 +86,7 @@ function render(d, ctx) {
   </div>`;
 
   /* 1. Cover: arched theatre card */
-  const cover = `
+  let cover = `
   <section class="block cover">
     ${P.dahlia({ size: 170, cls: 'fl fl--c1 spin-slow' })}
     ${P.dahlia({ size: 120, cls: 'fl fl--c2 spin-slow', hue: 'pink' })}
@@ -119,7 +113,7 @@ function render(d, ctx) {
   </section>`;
 
   /* 3. Greeting */
-  const greeting = `
+  let greeting = `
   <section class="block greeting" id="greeting">
     ${strip(d.greeting.title, 1, -2)}
     ${strip(d.greeting.subtitle || 'в нашей новой главе', 2, 1.5)}
@@ -129,7 +123,7 @@ function render(d, ctx) {
   </section>`;
 
   /* 4. Calendar card */
-  const calendar = `
+  let calendar = `
   <section class="block calendar">
     ${P.dahlia({ size: 130, cls: 'fl fl--cal spin-slow' })}
     <div class="cal-card reveal${K.calCard ? ' cal-card--kit' : ''}" ${K.calCard ? '' : tornStyle(4, 7)}>${K.calCard ? kimg(K.calCard, 'kc-img') : ''}
@@ -154,7 +148,7 @@ function render(d, ctx) {
   </section>`;
 
   /* 5. Venue: open envelope with the painted scene */
-  const venue = `
+  let venue = `
   <section class="block venue">
     <p class="script sec-title reveal">${esc(d.venue.title || 'Место проведения')}</p>
     ${P.roses('photo-roses photo-roses--venue')}
@@ -170,7 +164,7 @@ function render(d, ctx) {
   </section>`;
 
   /* 6. Program: curtain card with a silk bow */
-  const program = `
+  let program = `
   <section class="block program">
     ${K.bowCard ? `<div class="kit-bow reveal">${kimg(K.bowCard, 'kb-img')}
       <div class="kb-in">
@@ -191,7 +185,7 @@ function render(d, ctx) {
   </section>`;
 
   /* 7. Dress code */
-  const dress = `
+  let dress = `
   <section class="block dress">
     ${strip(d.dressCode.title || 'Дресс-код', 6, -1.5)}
     <p class="lead reveal">${esc(d.dressCode.text)}</p>
@@ -203,7 +197,7 @@ function render(d, ctx) {
   </section>`;
 
   /* 8. Wishes */
-  const wishes = `
+  let wishes = `
   <section class="block wishes">
     ${P.dahlia({ size: 110, cls: 'fl fl--w spin-slow', hue: 'pink' })}
     ${K.cardTop ? `<div class="kit-wish reveal">${kimg(K.cardTop, 'kw-img')}<p class="script kw-title">${esc(d.wishes.title || 'Пожелания')}</p></div>
@@ -268,7 +262,7 @@ function render(d, ctx) {
   /* 10. Contacts: blush monogram card */
   const c = d.contacts;
   const tg = h.telegramHref(c.telegram);
-  const contacts = `
+  let contacts = `
   <section class="block contacts">
     ${K.monoCard ? `<div class="kit-mono reveal">${kimg(K.monoCard, 'km-img')}
       <div class="km-in">
@@ -293,7 +287,7 @@ function render(d, ctx) {
 
   /* 13. Photo chat */
   const g = d.gallery;
-  const gallery = !g ? '' : `
+  let gallery = !g ? '' : `
   <section class="block gallery">
     ${strip(g.title, 8, 1.5)}
     <p class="lead reveal">${esc(g.text)}</p>
@@ -301,7 +295,7 @@ function render(d, ctx) {
   </section>`;
 
   /* 14. Final */
-  const final = `
+  let final = `
   <section class="block final">
     ${art.drape({ cls: 'final-drape' })}
     ${P.dahlia({ size: 150, cls: 'fl fl--f1 spin-slow' })}
@@ -312,6 +306,116 @@ function render(d, ctx) {
     <p class="names reveal"><span class="script">${groom}</span><span class="amp script">&amp;</span><span class="script">${bride}</span></p>
     <p class="caps date reveal">${dateDots}</p>
   </section>`;
+
+  /* ---------- Kit layout: every text sits on a real stationery piece ---------- */
+  if (K.arch) {
+    const paper = (title, inner, cls = '') => `
+    <div class="kp ${cls} reveal" style="border-image-source:url('${esc(K.paper || K.calCard)}')">
+      ${title ? `<div class="kp-ribbon">${kimg(kpick('ribbon', stripN++), 'kr-img')}<i class="script">${esc(title)}</i></div>` : ''}
+      <div class="kp-in">${inner}</div>
+    </div>`;
+    const flower = (k, cls) => (k ? kimg(k, `kfl ${cls}`) : '');
+    const fA = (P.A.flower || [])[0];
+    const fB = (P.A.flowerPink || [])[0] || fA;
+    const names3 = `<span class="script">${groom}</span><span class="amp script">&amp;</span><span class="script">${bride}</span>`;
+
+    cover = `
+  <section class="block kcover">
+    <div class="kc-stage">
+      ${flower(fA, 'kfl--c1')}
+      ${flower(fB, 'kfl--c2')}
+      <div class="kit-arch reveal">${kimg(K.arch, 'ka-img')}
+        <div class="ka-in">
+          <p class="caps">${esc(d.cover?.kicker || 'Приглашение на свадьбу')}</p>
+          <h1 class="names">${names3}</h1>
+          <p class="caps date">${dateDots}</p>
+        </div>
+      </div>
+      ${K.tag ? `<div class="kit-tag kit-tag--l reveal">${kimg(kpick('tag', 0), 'kt-img')}<b class="script">${groom}</b></div>
+      <div class="kit-tag kit-tag--r reveal">${kimg(kpick('tag', 1), 'kt-img')}<b class="script">${bride}</b></div>` : ''}
+    </div>
+  </section>`;
+
+    greeting = `
+  <section class="block kgreet" id="greeting">
+    ${paper(d.greeting.title, `
+      ${d.greeting.subtitle ? `<p class="script kp-sub">${esc(d.greeting.subtitle)}</p>` : ''}
+      ${d.greeting.text.map((p) => `<p>${esc(p)}</p>`).join('')}`, 'kp--tilt-l')}
+  </section>`;
+
+    calendar = `
+  <section class="block kcal">
+    ${flower(fB, 'kfl--cal')}
+    ${paper(d.calendarTitle || 'Наш день', `${h.calendar(d.date)}<p class="kp-note">${esc(weekday)} · ${esc(d.time)}</p>`, 'kp--cal kp--tilt-r')}
+  </section>`;
+
+    venue = `
+  <section class="block kvenue">
+    <div class="kit-ribbon reveal" style="--r:-1.5deg">${kimg(kpick('ribbon', stripN++), 'kr-img')}<i class="script">${esc(d.venue.title || 'Место проведения')}</i></div>
+    ${K.envelope && !d.venue.photo ? `<div class="kit-env reveal">${kimg(K.envelope, 'ke-img')}</div>` : `<div class="kit-env reveal"><img class="kit" src="${esc(d.venue.photo)}" alt="${esc(d.venue.name)}" loading="lazy"></div>`}
+    ${paper('', `
+      <p class="kp-venue">${esc(d.venue.name)}</p>
+      <p>${esc(d.venue.address)}</p>
+      <a class="btn btn--gold" href="${esc(d.venue.mapUrl)}" target="_blank" rel="noopener">${esc(d.venue.mapLabel || 'Открыть карту')}</a>`, 'kp--short')}
+  </section>`;
+
+    if (K.bowCard) program = `
+  <section class="block kprog">
+    <div class="kit-bow reveal">${kimg(K.bowCard, 'kb-img')}
+      <div class="kb-in">
+        <p class="script kb-title">${esc(d.program.title || 'Программа дня')}</p>
+        <ol class="kb-list">
+          ${d.program.items.map((p) => `<li><span class="script">${esc(p.time)}</span><small>${esc(p.title)}</small></li>`).join('')}
+        </ol>
+      </div>
+    </div>
+  </section>`;
+
+    dress = `
+  <section class="block kdress">
+    ${paper(d.dressCode.title || 'Дресс-код', `
+      <p>${esc(d.dressCode.text)}</p>
+      <ul class="swatches">
+        ${d.dressCode.colors.map((c) => `<li><span class="sw" style="--c:${esc(c.hex)}"></span><small>${esc(c.name || '')}</small></li>`).join('')}
+      </ul>
+      ${d.dressCode.note ? `<p class="kp-note">${esc(d.dressCode.note)}</p>` : ''}`, 'kp--tilt-l')}
+  </section>`;
+
+    wishes = `
+  <section class="block kwish">
+    ${K.cardTop ? `<div class="kit-wish reveal">${kimg(K.cardTop, 'kw-img')}<p class="script kw-title">${esc(d.wishes.title || 'Пожелания')}</p></div>` : ''}
+    ${paper('', d.wishes.items.map((w, i) => `${i ? '<span class="sep">❦</span>' : ''}<p>${esc(w.text)}</p>`).join(''), 'kp--under')}
+  </section>`;
+
+    if (K.monoCard) contacts = `
+  <section class="block kcontacts">
+    <div class="kit-mono reveal">${kimg(K.monoCard, 'km-img')}
+      <div class="km-in">
+        <p class="big-mono script"><span>${m1}</span><span>${m2}</span></p>
+        <p class="script km-title">${esc(c.title || 'Контакты')}</p>
+        <p class="km-text">${esc(c.text)}</p>
+        <p class="km-name">${esc(c.name)}</p>
+        <a class="phone" href="${esc(h.phoneHref(c.phone))}">${esc(c.phone)}</a>
+      </div>
+    </div>
+    ${tg ? `<a class="btn btn--gold reveal" href="${esc(tg)}" target="_blank" rel="noopener">Написать в Telegram</a>` : ''}
+  </section>`;
+
+    if (g) gallery = `
+  <section class="block kgallery">
+    ${paper(g.title, `<p>${esc(g.text)}</p>
+      ${g.url ? `<a class="btn btn--gold" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.label || 'Открыть')}</a>` : '<p class="kp-note">Ссылка на чат появится ближе к дате свадьбы</p>'}`, 'kp--tilt-r')}
+  </section>`;
+
+    final = `
+  <section class="block kfinal">
+    ${flower(fA, 'kfl--f1')}
+    ${flower(fB, 'kfl--f2')}
+    <p class="script kf-title reveal">${esc(d.final.title)}</p>
+    <div class="kit-ribbon kit-ribbon--names reveal" style="--r:-1deg">${kimg(kpick('ribbon', stripN++), 'kr-img')}<i class="script">${groom} &amp; ${bride}</i></div>
+    <p class="caps date reveal">${dateDots}</p>
+  </section>`;
+  }
 
   /* 12. Music */
   const musicBtn = `
