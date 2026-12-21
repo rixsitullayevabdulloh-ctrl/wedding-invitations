@@ -221,6 +221,7 @@ document.querySelectorAll('[data-letter]').forEach(function (box) {
   var btn = box.querySelector('.env-btn');
   btn.addEventListener('click', function () {
     var open = box.classList.toggle('is-open');
+    if (open) setTimeout(function () { box.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 150);
     btn.setAttribute('aria-expanded', open);
     btn.setAttribute('aria-label', open ? 'Спрятать адрес' : 'Показать адрес');
   });
