@@ -301,7 +301,7 @@ function renderOg(d, css) {
 <style>${css}
 body{width:1200px;height:630px;margin:0;overflow:hidden}
 .og{width:1200px;height:630px;position:relative;display:flex;align-items:center;justify-content:center}
-.og .arch{width:440px;margin:0}
+.og .arch{width:360px;margin:0;text-align:center}
 .og .fl--o1{position:absolute;left:150px;top:40px}
 .og .fl--o2{position:absolute;right:150px;bottom:30px}
 .og .fl--o3{position:absolute;right:230px;top:70px}
