@@ -91,8 +91,8 @@ function render(d, ctx) {
   const calendar = `
   <section class="block calendar">
     <div class="card calc reveal" style="--r:1.2deg">${img(K.calCard, 'piece')}
-      <p class="txt cal-title script">${esc(d.calendarTitle || 'Наш день')}</p>
-      <div class="txt cal-box">${h.calendar(d.date)}<p class="cal-note">${esc(weekday)} · ${esc(d.time)}</p></div>
+      <div class="txt cal-head-txt"><p class="cal-title script">${esc(d.calendarTitle || 'Наш день')}</p><p class="cal-note">${esc(weekday)} · ${esc(d.time)}</p></div>
+      <div class="txt cal-box">${h.calendar(d.date)}</div>
     </div>
   </section>`;
 
@@ -124,7 +124,9 @@ function render(d, ctx) {
       <div class="txt pg-txt">
         <p class="script pg-title">${esc(d.program.title || 'Программа дня')}</p>
         <ol>${d.program.items.map((p) => `<li><b>${esc(p.time)}</b><span>${esc(p.title)}</span></li>`).join('')}</ol>
+        <p class="line"><i></i>♡<i></i></p>
       </div>
+      ${img(K.pearlBow, 'deco pg-bow')}
     </div>
   </section>`;
 
@@ -132,7 +134,6 @@ function render(d, ctx) {
   const dc = d.dressCode;
   const dress = `
   <section class="block dress">
-    ${img(K.pearlBow, 'deco dr-bow reveal')}
     <p class="script sec-title reveal">${esc(dc.title || 'Дресс-код')}</p>
     <p class="lead reveal">${esc(dc.text)}</p>
     <ul class="swatches reveal">
@@ -146,7 +147,7 @@ function render(d, ctx) {
   <section class="block wishes">
     ${ribbon(d.wishes.title || 'Пожелания', -1)}
     <div class="wish-list">
-      ${d.wishes.items.map((w, i) => `${i ? img(K.sprig, 'wsep reveal') : ''}<p class="reveal">${esc(w.text)}</p>`).join('')}
+      ${d.wishes.items.map((w, i) => `${i ? '<p class="line wsep reveal"><i></i>♡<i></i></p>' : ''}<p class="reveal">${esc(w.text)}</p>`).join('')}
     </div>
   </section>`;
 

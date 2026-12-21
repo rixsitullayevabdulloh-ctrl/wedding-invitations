@@ -124,14 +124,16 @@ html.is-locked .reveal { opacity: 0 !important; }
 
 /* greeting oval */
 .oval { --cw: min(86vw, 370px); }
-.ov-txt { left: 23%; right: 13%; top: 27%; bottom: 27%; display: flex; flex-direction: column; justify-content: center; gap: calc(var(--cw) * 0.03); }
-.ov-txt p { font-size: calc(var(--cw) * 0.043); line-height: 1.42; }
-.ov-sub { padding-left: calc(var(--cw) * 0.1); font-size: calc(var(--cw) * 0.074) !important; line-height: 1 !important; color: var(--gold-2); }
+.ov-txt { left: 25%; right: 17%; top: 26%; bottom: 33%; display: flex; flex-direction: column; justify-content: center; gap: calc(var(--cw) * 0.03); }
+.ov-txt p { font-size: calc(var(--cw) * 0.041); line-height: 1.4; }
+.ov-sub { padding-left: 0; font-size: calc(var(--cw) * 0.074) !important; line-height: 1 !important; color: var(--gold-2); }
 
 /* calendar card */
 .calc { --cw: min(78vw, 330px); }
-.cal-title { left: 38%; right: 8%; top: 22%; font-size: calc(var(--cw) * 0.11); line-height: 1; }
-.cal-box { left: 14%; right: 12%; top: 34%; }
+.cal-head-txt { left: 40%; right: 8%; top: 20%; }
+.cal-title { font-size: calc(var(--cw) * 0.11); line-height: 1; }
+.cal-head-txt .cal-note { margin-top: calc(var(--cw) * 0.015); }
+.cal-box { left: 16%; right: 11%; top: 37%; }
 .cal-head { font: 600 calc(var(--cw) * 0.042)/1 var(--serif); letter-spacing: .3em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: calc(var(--cw) * 0.03); }
 .cal-head span { color: var(--ink); }
 .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: calc(var(--cw) * 0.01); font-size: calc(var(--cw) * 0.048); font-weight: 500; }
@@ -160,26 +162,26 @@ html.is-locked .reveal { opacity: 0 !important; }
 
 /* program */
 .prog { --cw: min(84vw, 360px); }
-.pg-txt { left: 27%; right: 11%; top: 24%; }
-.pg-title { font-size: calc(var(--cw) * 0.105); line-height: 1; margin: 0 0 calc(var(--cw) * 0.025) -calc(var(--cw) * 0.06); }
+.pg-txt { left: 35%; right: 10%; top: 24%; }
+.pg-title { font-size: calc(var(--cw) * 0.105); line-height: 1; margin: 0 0 calc(var(--cw) * 0.03) calc(var(--cw) * -0.12); }
 .pg-txt ol { list-style: none; margin: 0; padding: 0; text-align: left; }
-.pg-txt li { display: grid; grid-template-columns: calc(var(--cw) * 0.17) 1fr; align-items: baseline; gap: calc(var(--cw) * 0.025); padding: calc(var(--cw) * 0.015) 0; border-bottom: 1px solid rgba(140, 108, 69, .35); }
+.pg-txt li { display: grid; grid-template-columns: calc(var(--cw) * 0.13) 1fr; align-items: baseline; gap: calc(var(--cw) * 0.02); padding: calc(var(--cw) * 0.024) 0; border-bottom: 1px solid rgba(140, 108, 69, .35); }
 .pg-txt li:last-child { border-bottom: 0; }
-.pg-txt li b { font: 600 calc(var(--cw) * 0.05)/1 var(--serif); color: var(--gold-2); font-variant-numeric: tabular-nums; }
-.pg-txt li span { font-size: calc(var(--cw) * 0.049); line-height: 1.2; }
+.pg-txt li b { font: 600 calc(var(--cw) * 0.047)/1 var(--serif); color: var(--gold-2); font-variant-numeric: tabular-nums; }
+.pg-txt li span { font-size: calc(var(--cw) * 0.047); line-height: 1.2; white-space: nowrap; }
+.pg-txt .line { justify-content: center; margin: calc(var(--cw) * 0.03) 0 0; }
 
 /* dress code */
-.dress { padding-top: 40px; }
-.dr-bow { position: relative; display: block; width: 46%; margin: 0 auto -6px; }
+.pg-bow { width: 44%; right: -12%; bottom: -7%; transform: rotate(-8deg); }
 .swatches { list-style: none; padding: 0; margin: 22px auto 4px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; max-width: 360px; }
 .swatches li { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .sw { width: 50px; height: 50px; border-radius: 50%; background: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, .5), transparent 45%), radial-gradient(circle at 70% 80%, rgba(0, 0, 0, .3), transparent 60%), var(--c); box-shadow: 0 0 0 2px rgba(255, 246, 228, .8), 0 6px 14px var(--shadow); }
 .swatches small { font-size: 14px; font-style: italic; color: #5c4429; }
 
 /* wishes */
-.wish-list { max-width: 330px; margin: 0 auto; }
+.wish-list { --cw: 300px; max-width: 330px; margin: 0 auto; }
 .wish-list p { font-size: 19px; color: var(--cocoa); }
-.wsep { display: block; width: 34px; margin: 10px auto 8px; transform: rotate(90deg); opacity: .9; }
+.wish-list .wsep { justify-content: center; margin: 14px 0; color: var(--gold-2); font-size: 16px; }
 
 /* contacts */
 .contact-row { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 0 14px; }
@@ -199,7 +201,7 @@ html.is-locked .reveal { opacity: 0 !important; }
 .medal-big { --cw: 150px; }
 .mb-mono { left: 0; right: 0; top: 32%; font-size: calc(var(--cw) * 0.24); line-height: 1; white-space: nowrap; }
 .mb-mono em { font-style: normal; font-size: calc(var(--cw) * 0.14); color: var(--gold-2); margin: 0 calc(var(--cw) * 0.01); }
-.final .date { margin-top: 18px; font-size: 14px; color: var(--gold); }
+.final .date { margin-top: 18px; font-size: 19px; font-weight: 600; letter-spacing: .2em; color: var(--cocoa); }
 .fn-branch { position: relative; display: block; width: 96%; margin: 24px auto 0; }
 
 /* music */
@@ -217,3 +219,12 @@ html.is-locked .vinyl { opacity: 0; }
   .sway, .seal, .cal-day--wedding svg { animation: none !important; }
   .flap, .ic, .seal { transition-duration: .01s !important; transition-delay: 0s !important; }
 }
+
+/* Large screens: the invitation column grows with the window instead of staying phone-sized */
+@media (min-width: 1000px) {
+  .vinyl { right: 28px; bottom: 28px; }
+}
+@media (min-width: 1000px) and (min-height: 700px) { .page { zoom: 1.2; } }
+@media (min-width: 1300px) and (min-height: 820px) { .page { zoom: 1.4; } }
+@media (min-width: 1700px) and (min-height: 980px) { .page { zoom: 1.6; } }
+@media (min-width: 2400px) and (min-height: 1300px) { .page { zoom: 2; } }
