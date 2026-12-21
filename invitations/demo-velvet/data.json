@@ -1,6 +1,6 @@
 {
-  "slug": "demo-noir",
-  "style": "noir",
+  "slug": "demo-velvet",
+  "style": "velvet",
   "lang": "ru",
   "couple": {
     "groom": "Тимур",
@@ -19,11 +19,13 @@
     "image": "og.jpg"
   },
   "cover": {
-    "kicker": "Приглашение на свадьбу"
+    "kicker": "Приглашение на свадьбу",
+    "lead": "приглашаем вас на нашу свадьбу"
   },
   "envelope": {
     "enabled": true,
-    "hint": "Нажмите, чтобы открыть приглашение"
+    "hint": "Нажмите, чтобы открыть приглашение",
+    "opening": "Открываем…"
   },
   "greeting": {
     "title": "Дорогие гости!",

@@ -30,7 +30,11 @@ async function main() {
     const tpl = require(path.join(styleDir, 'template.js'));
     if (!tpl.renderOg) { console.log(`- ${slug}: стиль без картинки-превью`); continue; }
     const css = fs.readFileSync(path.join(styleDir, 'style.css'), 'utf8');
-    await page.setContent(tpl.renderOg(data, css), { waitUntil: 'networkidle' });
+    // render from a file inside the invitation folder so its pictures resolve
+    const tmp = path.join(dir, slug, '.og-tmp.html');
+    fs.writeFileSync(tmp, tpl.renderOg(data, css));
+    await page.goto('file://' + tmp, { waitUntil: 'networkidle' });
+    fs.unlinkSync(tmp);
     await page.evaluate(() => document.fonts.ready);
     const out = path.join(dir, slug, 'og.jpg');
     await page.screenshot({ path: out, type: 'jpeg', quality: 88 });
