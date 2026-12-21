@@ -31,8 +31,7 @@ function render(d, ctx) {
 
   // Real photo textures, written into the page so paths resolve next to index.html.
   const css = [
-    A.background && `.velvet{background:linear-gradient(rgba(8,6,5,.3),rgba(8,6,5,.55)),url('${esc(A.background)}') center/cover}.backdrop{background:radial-gradient(60% 40% at 50% 45%,rgba(230,200,150,.22),transparent 70%),linear-gradient(rgba(8,6,5,.4),rgba(8,6,5,.7)),url('${esc(A.background)}') center/cover}`,
-    A.lights && `.lights{background:url('${esc(A.lights)}') center/auto 60% repeat-x}`,
+    A.background && `.velvet{background:url('${esc(A.background)}') center/cover}.backdrop{background:radial-gradient(55% 40% at 50% 45%,rgba(255,246,228,.55),transparent 72%),url('${esc(A.background)}') center/cover}`,
     A.paper && `.flap i{background-image:linear-gradient(rgba(249,243,232,.5),rgba(249,243,232,.5)),url('${esc(A.paper)}')}`,
   ].filter(Boolean).join('');
 
@@ -201,7 +200,7 @@ function render(d, ctx) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="theme-color" content="#0b0907">
+<meta name="theme-color" content="#c3a882">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
@@ -222,7 +221,6 @@ ${css ? `<style>${css}</style>` : ''}
 </head>
 <body>
 <div class="velvet" aria-hidden="true"></div>
-<div class="lights" aria-hidden="true"></div>
 ${intro}
 <main class="page">
 ${cover}
@@ -250,7 +248,7 @@ function renderOg(d, css) {
   return `<!DOCTYPE html><html><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Great+Vibes&display=swap">
 <style>${css}
-body{width:1200px;height:630px;margin:0;overflow:hidden;background:#0b0907}
+body{width:1200px;height:630px;margin:0;overflow:hidden;background:#c3a882}
 .og{width:1200px;height:630px;position:relative;display:flex;align-items:center;justify-content:center}
 .og .card{width:420px}
 .og .r{position:absolute;left:150px;bottom:40px;width:300px}
